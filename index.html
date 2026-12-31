@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تولدت مبارک | سیاوش قمیشی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 2-Second Intro Splash Screen -->
+  <div id="introSplash" class="intro-splash" role="presentation">
+    <div class="intro-card">
+      <div class="intro-star">✦</div>
+      <h2 class="intro-title gradient-text">تقدیم به تنها ستاره‌ی زندگیم</h2>
+    </div>
+  </div>
+
+  <!-- Ambient Background Orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1" id="orb1"></div>
+    <div class="orb orb-2" id="orb2"></div>
+    <div class="noise-overlay"></div>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- Minimal Top Header -->
+    <header class="glass-header">
+      <div class="birthday-brand">
+        <button id="celebrateBtn" class="sparkle-badge" title="جشن تولد">✦</button>
+        <div class="birthday-text">
+          <h1 id="birthdayHeadline">تقدیم به <span id="recipientName" class="gradient-text">تنها ستاره‌ی زندگیم</span></h1>
+          <p id="birthdaySubtext">تمام آلبوم‌های سیاوش قمیشی، به صورت تصادفی و با متن همزمان 🤍</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="openLibraryDrawerBtn" class="btn btn-glass" title="مشاهده آلبوم‌ها و صف پخش">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+          <span>آلبوم‌ها (<span id="albumCount">0</span>)</span>
+        </button>
+
+        <button id="openStudioBtn" class="btn btn-icon-glass" title="ویرایش آهنگ و لیریک">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+        </button>
+
+        <button id="openBirthdayModalBtn" class="btn btn-icon-glass" title="شخصی‌سازی پیام تولد">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Simple 2-Column Stage: Spinning Vinyl Disc + Synchronized Lyrics -->
+    <main class="main-stage">
+      <!-- Vinyl Player Card -->
+      <section class="glass-card vinyl-player-card">
+        <div class="vinyl-stage">
+          <div class="vinyl-glow" id="vinylGlow"></div>
+          <div class="vinyl-disc" id="vinylDisc">
+            <div class="vinyl-grooves"></div>
+            <div class="vinyl-grooves inner"></div>
+            <div class="vinyl-center" id="vinylCenter">
+              <span class="vinyl-label-text">قمیشی</span>
+              <span class="vinyl-dot"></span>
+            </div>
+          </div>
+          <span id="playingBadge" class="playing-pill">آماده پخش</span>
+        </div>
+
+        <div class="track-info-center">
+          <h2 id="trackTitle" class="track-title">—</h2>
+          <p id="trackAlbum" class="track-album">—</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-section">
+          <input
+            id="seekSlider"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            step="0.1"
+            class="glass-slider"
+            aria-label="پیشرفت آهنگ"
+          />
+          <div class="time-row">
+            <span id="currentTime" dir="ltr">00:00</span>
+            <span id="totalTime" dir="ltr">00:00</span>
+          </div>
+        </div>
+
+        <!-- Clean Transport Controls: Shuffle, Next, Play/Pause, Stop, Prev, Repeat -->
+        <div class="controls-row">
+          <button id="shuffleBtn" class="ctrl-btn active" title="پخش تصادفی (S)">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+          </button>
+
+          <button id="nextBtn" class="ctrl-btn" title="آهنگ بعدی">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor">
+              <polygon points="19 20 9 12 19 4 19 20"></polygon>
+              <line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></line>
+            </svg>
+          </button>
+
+          <button id="playPauseBtn" class="play-btn" title="پخش / مکث (Space)">
+            <svg id="playIcon" viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
+            <svg id="pauseIcon" class="hidden" viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+              <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+              <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+            </svg>
+          </button>
+
+          <button id="stopBtn" class="ctrl-btn" title="توقف کامل (Stop)">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
+              <rect x="5" y="5" width="14" height="14" rx="2.5"></rect>
+            </svg>
+          </button>
+
+          <button id="prevBtn" class="ctrl-btn" title="آهنگ قبلی">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor">
+              <polygon points="5 4 15 12 5 20 5 4"></polygon>
+              <line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></line>
+            </svg>
+          </button>
+
+          <button id="repeatBtn" class="ctrl-btn active" title="تکرار">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 1 21 5 17 9"></polyline>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+              <polyline points="7 23 3 19 7 15"></polyline>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+            </svg>
+            <span id="repeatOneBadge" class="repeat-one hidden">۱</span>
+          </button>
+        </div>
+
+        <!-- Volume -->
+        <div class="volume-row">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <input id="volumeSlider" type="range" min="0" max="100" value="85" class="glass-slider volume-slider" aria-label="صدا" />
+          <span id="volumeValue" class="volume-val" dir="ltr">85%</span>
+        </div>
+
+        <!-- Hidden YouTube fallback -->
+        <div id="youtubeWrapper" class="youtube-wrapper collapsed">
+          <div id="youtubePlayer"></div>
+        </div>
+      </section>
+
+      <!-- Synchronized Lyrics Stage -->
+      <section class="glass-card lyrics-stage">
+        <div class="lyrics-header">
+          <div class="lyrics-title-group">
+            <span id="syncStatusBadge" class="sync-badge">هماهنگ‌شده با زمان (LRC)</span>
+            <h3 id="lyricsTrackHeading">متن ترانه</h3>
+          </div>
+
+          <div class="lyrics-controls">
+            <button id="fontMinusBtn" class="chip-btn" title="کوچک‌تر کردن فونت">آ-</button>
+            <button id="fontPlusBtn" class="chip-btn" title="بزرگ‌تر کردن فونت">آ+</button>
+            <button id="syncCurrentBtn" class="chip-btn accent hidden">اسکرول به خط فعلی</button>
+          </div>
+        </div>
+
+        <div id="lyricsContainer" class="lyrics-container">
+          <div class="lyrics-placeholder">
+            <p>برای شروع پخش، دکمه پخش را بزنید.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Slide-Over Drawer: Albums & Queue -->
+  <div id="libraryDrawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="آلبوم‌ها و صف پخش">
+    <div class="glass-drawer">
+      <div class="modal-header">
+        <h3>آلبوم‌ها و صف پخش</h3>
+        <button class="modal-close" data-close="libraryDrawer">&times;</button>
+      </div>
+
+      <div class="tabs-header">
+        <button class="tab-btn active" data-tab="albums">آلبوم‌ها</button>
+        <button class="tab-btn" data-tab="queue">صف پخش (<span id="queueCount">0</span>)</button>
+      </div>
+
+      <div id="albumsTab" class="tab-panel active">
+        <div class="filter-bar">
+          <input id="searchInput" type="search" class="glass-input search-input" placeholder="جستجوی آهنگ یا آلبوم..." />
+          <button id="shuffleAllHeaderBtn" class="chip-btn accent">پخش تصادفی همه</button>
+        </div>
+        <div id="albumsList" class="albums-list"></div>
+      </div>
+
+      <div id="queueTab" class="tab-panel">
+        <div class="queue-actions">
+          <span id="queueModeLabel" class="queue-mode-label">حالت: پخش تصادفی</span>
+          <button id="reshuffleBtn" class="chip-btn">بُر زدن دوباره ↻</button>
+        </div>
+        <div id="queueList" class="queue-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Birthday Personalization -->
+  <div id="birthdayModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="birthdayModalTitle">
+    <div class="glass-modal">
+      <div class="modal-header">
+        <h3 id="birthdayModalTitle">شخصی‌سازی هدیه تولد</h3>
+        <button class="modal-close" data-close="birthdayModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="inputRecipientName">نام همسر عزیزتان</label>
+          <input id="inputRecipientName" type="text" class="glass-input" placeholder="مثلاً: سارا جون" />
+        </div>
+        <div class="form-group">
+          <label for="inputHeadline">تیتر تبریک</label>
+          <input id="inputHeadline" type="text" class="glass-input" placeholder="تولدت مبارک" />
+        </div>
+        <div class="form-group">
+          <label for="inputSubtext">متن زیرتیتر</label>
+          <textarea id="inputSubtext" rows="2" class="glass-input" placeholder="پیام عاشقانه شما..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="saveBirthdayBtn" class="btn btn-primary-glass">ذخیره تغییرات</button>
+        <button class="btn btn-glass" data-close="birthdayModal">انصراف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Track & LRC Studio -->
+  <div id="studioModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="studioModalTitle">
+    <div class="glass-modal modal-lg">
+      <div class="modal-header">
+        <h3 id="studioModalTitle">ویرایش آهنگ و زمان‌بندی لیریک (LRC)</h3>
+        <button class="modal-close" data-close="studioModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="studio-top-bar">
+          <div class="form-group flex-1">
+            <label for="studioTrackSelect">انتخاب آهنگ</label>
+            <select id="studioTrackSelect" class="glass-input"></select>
+          </div>
+          <button id="newTrackModeBtn" class="btn btn-primary-glass">+ آهنگ جدید</button>
+        </div>
+
+        <div class="studio-grid">
+          <div class="form-group">
+            <label for="studioAlbumSelect">آلبوم</label>
+            <select id="studioAlbumSelect" class="glass-input"></select>
+          </div>
+          <div class="form-group">
+            <label for="studioTitleInput">نام آهنگ</label>
+            <input id="studioTitleInput" type="text" class="glass-input" />
+          </div>
+          <div class="form-group">
+            <label for="studioPoetInput">ترانه‌سرا</label>
+            <input id="studioPoetInput" type="text" class="glass-input" />
+          </div>
+          <div class="form-group">
+            <label for="studioYoutubeInput">لینک یوتیوب (اختیاری)</label>
+            <input id="studioYoutubeInput" type="text" class="glass-input" dir="ltr" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="studioLyricsInput">متن ترانه (LRC یا متن ساده)</label>
+            <button id="startTapSyncBtn" type="button" class="chip-btn accent">شروع زمان‌بندی زنده (Tap to Sync)</button>
+          </div>
+
+          <div id="tapSyncPanel" class="tap-sync-panel hidden">
+            <div class="tap-sync-info">
+              <span>خط بعدی:</span>
+              <strong id="tapSyncPreviewLine">—</strong>
+            </div>
+            <div class="tap-sync-buttons">
+              <button id="tapStampBtn" type="button" class="btn btn-primary-glass">ثبت زمان این خط (Space)</button>
+              <button id="stopTapSyncBtn" type="button" class="btn btn-glass">پایان</button>
+            </div>
+          </div>
+
+          <textarea id="studioLyricsInput" rows="9" class="glass-input lyrics-textarea"></textarea>
+        </div>
+
+        <div class="studio-backup-row">
+          <button id="exportDataBtn" type="button" class="chip-btn">خروجی پشتیبان (JSON)</button>
+          <label class="chip-btn upload-label">
+            ورودی JSON
+            <input id="importDataInput" type="file" accept=".json" hidden />
+          </label>
+          <button id="resetDataBtn" type="button" class="chip-btn danger">بازگشت به پیش‌فرض</button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="saveStudioTrackBtn" class="btn btn-primary-glass">ذخیره و پخش</button>
+        <button class="btn btn-glass" data-close="studioModal">بستن</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
